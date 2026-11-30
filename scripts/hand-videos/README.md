@@ -21,7 +21,7 @@ npm run render -- A       # MP4 e WebM em out/videos
 npm run verify -- A       # MediaPipe + classificador do projeto
 ```
 
-Letras J e Z usam o gesto gravado. As demais formam o sinal, seguram e giram para mostrar o polegar.
+Letras H, J e Z usam o gesto gravado (lista `MOTION_LETTERS` no `solve.mjs`). As demais formam o sinal, seguram e giram para mostrar o polegar.
 
 Para publicar:
 

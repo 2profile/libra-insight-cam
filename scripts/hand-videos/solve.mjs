@@ -188,6 +188,9 @@ const SPEC = {
   // Q: correção do usuário: só o indicador apontando para baixo;
   // polegar esticado para o lado, conforme a foto enviada
   Q: { closed: ["middle", "ring", "pinky"] },
+  // H: versão gravada pelo usuário: indicador e médio para cima, anelar e mínimo fechados,
+  // a mão girando da palma para as costas; o formato da mão não muda durante o gesto
+  H: { closed: ["ring", "pinky"], thumbLock: true },
   // Y: polegar e mínimo esticados, os outros fechados (conjunto LibraSign, confirmado pelo usuário)
   Y: { closed: ["index", "middle", "ring"], straight: ["pinky"] },
   // Z: correção do usuário: indicador esticado apontando para a frente, desenhando o Z no ar
@@ -718,11 +721,13 @@ function motionTimeline(letter) {
   return { letter, kind: "motion", bones: BONES, frames: fr };
 }
 
+// letters whose recorded gesture is replayed instead of the hold-and-turn clip
+const MOTION_LETTERS = ["H", "J", "Z"];
 fs.mkdirSync(outDir, { recursive: true });
 for (const l of letters) {
   stats.clamped = stats.total = stats.pushed = 0;
   currentSpec = process.env.NOSPEC ? {} : (SPEC[l] ?? {});
-  const tl = ["J", "Z"].includes(l) ? motionTimeline(l) : staticTimeline(l);
+  const tl = MOTION_LETTERS.includes(l) ? motionTimeline(l) : staticTimeline(l);
   console.log(
     l,
     "frames",

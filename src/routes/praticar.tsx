@@ -116,6 +116,7 @@ const GUIDE_VIDEOS = new Set([
   "E",
   "F",
   "G",
+  "H",
   "I",
   "J",
   "L",
