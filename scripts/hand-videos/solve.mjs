@@ -194,6 +194,10 @@ const SPEC = {
   // K: versão gravada pelo usuário: mão parada, o médio começa dobrado sobre o polegar e estica,
   // terminando com indicador e médio para cima; anelar e mínimo fechados
   K: { closed: ["ring", "pinky"] },
+  // X: versão gravada pelo usuário: o indicador dobra em gancho enquanto a mão deita uns 45°,
+  // depois a mão desliza para o lado; médio, anelar e mínimo fechados
+  // pathScale: o deslize gravado levava a mão para fora do enquadramento
+  X: { closed: ["middle", "ring", "pinky"], pathScale: 0.55 },
   // Y: polegar e mínimo esticados, os outros fechados (conjunto LibraSign, confirmado pelo usuário)
   Y: { closed: ["index", "middle", "ring"], straight: ["pinky"] },
   // Z: correção do usuário: indicador esticado apontando para a frente, desenhando o Z no ar
@@ -611,7 +615,7 @@ function motionTarget(letter) {
     const F = new M().makeBasis(t, n.clone().cross(t).normalize(), n);
     return {
       T: Ls.map((L) => L[i].clone().applyMatrix4(F)),
-      W: Ws[i].clone().multiplyScalar(rigPalm),
+      W: Ws[i].clone().multiplyScalar(rigPalm * (currentSpec.pathScale ?? 1)),
     };
   });
 }
@@ -725,7 +729,7 @@ function motionTimeline(letter) {
 }
 
 // letters whose recorded gesture is replayed instead of the hold-and-turn clip
-const MOTION_LETTERS = ["H", "J", "K", "Z"];
+const MOTION_LETTERS = ["H", "J", "K", "X", "Z"];
 fs.mkdirSync(outDir, { recursive: true });
 for (const l of letters) {
   stats.clamped = stats.total = stats.pushed = 0;

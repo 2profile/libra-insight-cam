@@ -21,7 +21,7 @@ npm run render -- A       # MP4 e WebM em out/videos
 npm run verify -- A       # MediaPipe + classificador do projeto
 ```
 
-Letras H, J, K e Z usam o gesto gravado (lista `MOTION_LETTERS` no `solve.mjs`). As demais formam o sinal, seguram e giram para mostrar o polegar.
+Letras H, J, K, X e Z usam o gesto gravado (lista `MOTION_LETTERS` no `solve.mjs`). As demais formam o sinal, seguram e giram para mostrar o polegar.
 
 Para publicar:
 
@@ -48,6 +48,7 @@ As correções ficam em `SPEC`, no `solve.mjs`. Uma câmera só achata a profund
 | `thumbTouch`    | Leva a ponta do polegar até a ponta do dedo indicado (D: médio)                       |
 | `pointAt`       | Letras com movimento: gira a mão para o indicador apontar nessa direção (Z)           |
 | `mirrorPath`    | Letras com movimento: espelha o traço da esquerda para a direita (Z)                  |
+| `pathScale`     | Letras com movimento: encolhe o trajeto do pulso para a mão caber no quadro (X: 0.55)  |
 
 `NOSPEC=1 npm run solve -- A` gera a pose sem correções, útil para comparar.
 
